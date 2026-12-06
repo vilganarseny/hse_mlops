@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# course project
+data/
+secretkeys.py
+.env.*
+!.env.example
+artifacts/
+artifacts_*/
+mlruns/
+mlflow.db
+*.pkl
+*.joblib
+reports/
+.DS_Store
