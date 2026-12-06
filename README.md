@@ -48,21 +48,31 @@ cp .env.example .env
 
 В `.env` заполняются `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_ENDPOINT_URL`, `AWS_DEFAULT_REGION`, `S3_BUCKET` и `S3_KEY`. Файл добавлен в `.gitignore`.
 
+## Обучение
+
+`01_training.ipynb` читает `prepared/listings.csv` из S3 через `boto3`. Запуск после создания `.env`:
+
+```bash
+source .venv/bin/activate
+python -m jupyter lab
+```
+
+Ноутбук выполняется сверху вниз. Внутри:
+
+- проверка пропусков и распределения `price`;
+- `GroupShuffleSplit` по `listing_id`, чтобы снимки одного объявления не попадали в обе части;
+- `ColumnTransformer` с медианой и масштабированием для числовых признаков, отдельной категорией и one-hot для категориальных;
+- Ridge и константный ориентир, метрики MAE, RMSE и R2 на test.
+
 ## Структура
 
 ```text
 .
 |-- 01_training.ipynb
-|-- 02_pipeline.ipynb
-|-- 03_mlflow.ipynb
-|-- ml_project/
-|-- tests/
-|-- Dockerfile.train
-|-- Dockerfile.api
-|-- compose.yaml
-|-- app.py
 |-- requirements.txt
 |-- requirements-dev.txt
 |-- requirements-notebooks.txt
-`-- .github/workflows/tests.yml
+|-- pytest.ini
+|-- .env.example
+`-- README.md
 ```
