@@ -78,17 +78,45 @@ python -m ml_project.train
 
 ## Docker
 
-Обучение в контейнере:
+Обучение и API:
 
 ```bash
-docker compose up --build train
+docker compose up --build
 ```
 
 Сервис `train` запускает `python -m ml_project.train` и пишет модель в `/artifacts`. Этот каталог подключён к именованному volume `model-data`, поэтому `model.pkl` остаётся после завершения контейнера. Параметры S3 и ключи передаются через `.env`; в образ и `compose.yaml` они не попадают.
 
-Удалить контейнеры и volume:
+Сервис `api` стартует только после успешного завершения `train`, читает модель из того же volume и слушает порт 8000. Модель загружается при старте, обучение внутри API не выполняется.
+
+Запрос:
 
 ```bash
+curl -X POST http://127.0.0.1:8000/predict \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "latitude": 51.5111,
+    "longitude": -0.19825,
+    "accommodates": 2,
+    "bathrooms": 1,
+    "bedrooms": 1,
+    "beds": 1,
+    "minimum_nights": 2,
+    "neighbourhood_cleansed": "Kensington and Chelsea",
+    "property_type": "Entire rental unit",
+    "room_type": "Entire home/apt"
+  }'
+```
+
+Ответ:
+
+```json
+{"prediction": 292.69, "model_version": "listing-price-1"}
+```
+
+Остановить контейнеры, при необходимости удалить volume:
+
+```bash
+docker compose down
 docker compose down -v
 ```
 
@@ -100,10 +128,12 @@ docker compose down -v
 |-- 02_pipeline.ipynb
 |-- ml_project/
 |   |-- __init__.py
+|   |-- api.py
 |   |-- data.py
 |   |-- model.py
 |   `-- train.py
 |-- Dockerfile.train
+|-- Dockerfile.api
 |-- compose.yaml
 |-- requirements.txt
 |-- requirements-dev.txt
