@@ -64,11 +64,29 @@ python -m jupyter lab
 - `ColumnTransformer` с медианой и масштабированием для числовых признаков, отдельной категорией и one-hot для категориальных;
 - Ridge и константный ориентир, метрики MAE, RMSE и R2 на test.
 
+## Pipeline
+
+`02_pipeline.ipynb` собирает preprocessing и Ridge в `sklearn.pipeline.Pipeline` с `ColumnTransformer`, обучает его на train и сохраняет в `artifacts/model.pkl`. Затем Pipeline загружается из файла и проверяется, что предсказания совпадают.
+
+Тот же Pipeline обучает скрипт:
+
+```bash
+python -m ml_project.train
+```
+
+Скрипт читает S3, делит данные по `listing_id`, печатает метрики в JSON и пишет `artifacts/model.pkl`. Каталог `artifacts/` в Git не попадает.
+
 ## Структура
 
 ```text
 .
 |-- 01_training.ipynb
+|-- 02_pipeline.ipynb
+|-- ml_project/
+|   |-- __init__.py
+|   |-- data.py
+|   |-- model.py
+|   `-- train.py
 |-- requirements.txt
 |-- requirements-dev.txt
 |-- requirements-notebooks.txt
