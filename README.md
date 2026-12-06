@@ -76,6 +76,22 @@ python -m ml_project.train
 
 Скрипт читает S3, делит данные по `listing_id`, печатает метрики в JSON и пишет `artifacts/model.pkl`. Каталог `artifacts/` в Git не попадает.
 
+## Docker
+
+Обучение в контейнере:
+
+```bash
+docker compose up --build train
+```
+
+Сервис `train` запускает `python -m ml_project.train` и пишет модель в `/artifacts`. Этот каталог подключён к именованному volume `model-data`, поэтому `model.pkl` остаётся после завершения контейнера. Параметры S3 и ключи передаются через `.env`; в образ и `compose.yaml` они не попадают.
+
+Удалить контейнеры и volume:
+
+```bash
+docker compose down -v
+```
+
 ## Структура
 
 ```text
@@ -87,6 +103,8 @@ python -m ml_project.train
 |   |-- data.py
 |   |-- model.py
 |   `-- train.py
+|-- Dockerfile.train
+|-- compose.yaml
 |-- requirements.txt
 |-- requirements-dev.txt
 |-- requirements-notebooks.txt
