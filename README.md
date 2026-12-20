@@ -143,11 +143,21 @@ python -m pytest -q
 
 `.github/workflows/tests.yml` запускает `python -m pytest -q` на `push` и `pull_request`. Workflow ставит Python 3.11 и зависимости из `requirements.txt` и `requirements-dev.txt`. Docker, S3-ключи и MLflow-сервер не требуются.
 
+## Streamlit
+
+```bash
+source .venv/bin/activate
+python -m streamlit run app.py
+```
+
+На странице загружается CSV с колонкой `prediction`. Пока файл не загружен, показываются две демонстрационные выборки: базовая и новая. Дашборд выводит число объектов, статистики и средние цены, сравнивает распределения на общей гистограмме и box plot, при наличии `accommodates` и `room_type` показывает диаграмму рассеяния и среднюю цену по типу жилья. Обучение модели и обращение к API не требуются.
+
 ## Структура
 
 ```text
 .
 |-- .github/workflows/tests.yml
+|-- app.py
 |-- 01_training.ipynb
 |-- 02_pipeline.ipynb
 |-- 03_mlflow.ipynb
