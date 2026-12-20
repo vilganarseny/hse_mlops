@@ -139,10 +139,15 @@ python -m pytest -q
 
 Тесты используют небольшой DataFrame и временный `model.pkl`. S3, Docker и полное обучение им не нужны: чтение S3 подменяется фейковым клиентом, Pipeline обучается на нескольких строках.
 
+## CI
+
+`.github/workflows/tests.yml` запускает `python -m pytest -q` на `push` и `pull_request`. Workflow ставит Python 3.11 и зависимости из `requirements.txt` и `requirements-dev.txt`. Docker, S3-ключи и MLflow-сервер не требуются.
+
 ## Структура
 
 ```text
 .
+|-- .github/workflows/tests.yml
 |-- 01_training.ipynb
 |-- 02_pipeline.ipynb
 |-- 03_mlflow.ipynb
