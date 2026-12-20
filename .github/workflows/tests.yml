@@ -11,10 +11,15 @@ jobs:
   pytest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # checkout по SHA падает на репозитории с объектами SHA-256
-          ref: ${{ github.head_ref || github.ref_name }}
+      # репозиторий хранит объекты в SHA-256, git-клиент раннера не умеет с ним работать
+      - name: Download source
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL \
+            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
+            | tar -xz --strip-components=1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
