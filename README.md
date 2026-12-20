@@ -130,6 +130,15 @@ docker compose down -v
 mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 ```
 
+## Тесты
+
+```bash
+source .venv/bin/activate
+python -m pytest -q
+```
+
+Тесты используют небольшой DataFrame и временный `model.pkl`. S3, Docker и полное обучение им не нужны: чтение S3 подменяется фейковым клиентом, Pipeline обучается на нескольких строках.
+
 ## Структура
 
 ```text
@@ -137,6 +146,11 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 |-- 01_training.ipynb
 |-- 02_pipeline.ipynb
 |-- 03_mlflow.ipynb
+|-- tests/
+|   |-- conftest.py
+|   |-- test_api.py
+|   |-- test_data.py
+|   `-- test_pipeline.py
 |-- ml_project/
 |   |-- __init__.py
 |   |-- api.py
