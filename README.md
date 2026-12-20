@@ -143,6 +143,10 @@ python -m pytest -q
 
 `.github/workflows/tests.yml` запускает `python -m pytest -q` на `push` и `pull_request`. Workflow ставит Python 3.11 и зависимости из `requirements.txt` и `requirements-dev.txt`. Docker, S3-ключи и MLflow-сервер не требуются.
 
+## Дополнительное задание
+
+`04_model_comparison.ipynb` сравнивает Ridge и RandomForest на одном test. Проверяется гипотеза о равенстве MAE, 95% интервалы строятся парным cluster bootstrap по `listing_id` на 2 000 выборках. RandomForest лучше по MAE: разница -17.39, ДИ [-24.63, -9.65], p-value 0.002. При этом он обучается примерно в 70 раз дольше и занимает больше 100 МБ против 0.01 МБ у Ridge, поэтому основной моделью остаётся Ridge. Ограничения анализа описаны в ноутбуке.
+
 ## Streamlit
 
 ```bash
@@ -161,6 +165,7 @@ python -m streamlit run app.py
 |-- 01_training.ipynb
 |-- 02_pipeline.ipynb
 |-- 03_mlflow.ipynb
+|-- 04_model_comparison.ipynb
 |-- tests/
 |   |-- conftest.py
 |   |-- test_api.py
