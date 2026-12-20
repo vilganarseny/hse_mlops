@@ -120,12 +120,23 @@ docker compose down
 docker compose down -v
 ```
 
+## MLflow
+
+`03_mlflow.ipynb` обучает Ridge с разными `alpha` и логирует в MLflow параметры, MAE, RMSE, R2 и Pipeline как артефакт запуска. Запуски хранятся локально в `mlflow.db` и `mlruns/`, в Git они не попадают. Сравнение выводится в ноутбуке через `mlflow.search_runs()`.
+
+Интерфейс:
+
+```bash
+mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
+```
+
 ## Структура
 
 ```text
 .
 |-- 01_training.ipynb
 |-- 02_pipeline.ipynb
+|-- 03_mlflow.ipynb
 |-- ml_project/
 |   |-- __init__.py
 |   |-- api.py
